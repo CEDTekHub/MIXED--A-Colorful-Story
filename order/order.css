@@ -1,0 +1,49 @@
+#order-window{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:#14244f}
+.order-stage{background:url("stage/watercolor-city.png") center/cover}
+.order-header{position:absolute;inset:0;pointer-events:none;z-index:4}
+.order-header button{pointer-events:auto}
+.order-header-art,.order-board,.order-strip,.order-secondary,.order-primary,.order-level,.order-badge,.order-empty,.order-tray-empty,.order-card{background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.order-header-art{background-image:url("templates/header.svg")}
+.order-board{background-image:url("templates/activity-board.svg")}
+.order-strip{background-image:url("templates/instruction-strip.svg")}
+.order-logo{object-fit:contain}
+#order-title,#order-instruction,.order-badge,#order-review-caption,.order-secondary,.order-primary,.order-level{display:flex;align-items:center;line-height:1;margin:0}
+#order-title{font-size:2.75cqw;white-space:nowrap}
+#order-instruction{font-size:1.875cqw}
+.order-secondary,.order-primary,.order-level,.order-stage .display-bar button{border:0;border-radius:1cqw;background-color:transparent;justify-content:center;gap:.75cqw;white-space:nowrap;color:#14244f}
+.order-secondary,.order-stage .display-bar button{background-image:url("templates/secondary-button.svg")}
+.order-primary{background-image:url("templates/primary-button.svg");color:white}
+#order-back,.order-stage .display-bar button{font-size:1.44cqw}
+.order-stage .display-bar{height:9%}
+.order-stage .display-bar button{top:27.16%;height:59.26%;box-shadow:none;background-size:100% 100%;font-size:1.36cqw;min-height:0}
+.order-stage #project{left:69.75%;width:11.875%}
+.order-stage #fullscreen{left:82.5%;width:9.75%}
+.order-stage .display-bar button[aria-pressed=true]{color:white;background: url("templates/primary-button.svg") center/100% 100%;font-size:1.22cqw}
+.order-stage .display-bar button[aria-pressed=true] img{filter:brightness(0) invert(1)}
+.order-level{background-image:url("templates/ivory-level-tab.svg");font-size:1.625cqw}
+.order-level[aria-pressed=true]{background-image:url("templates/cobalt-level-tab.svg");color:white}
+.order-level[aria-disabled=true]{opacity:.72}
+.order-actions-button{font-size:2.17cqw}
+.order-actions-button img{width:2.6cqw;height:2.6cqw;object-fit:contain;pointer-events:none}
+.order-badge{z-index:2;justify-content:center;background-image:url("templates/number-badge.svg");font-size:1.75cqw;pointer-events:none}
+.order-arrow{object-fit:contain;pointer-events:none}
+.order-divider{background:#ba8427;border-radius:999px}
+.order-empty,.order-tray-empty,.order-card{border:0;border-radius:.9cqw;background-color:#fff4d9;touch-action:none;padding:0}
+.order-empty{background-image:url("templates/destination-slot.svg")}
+.order-tray-empty{background-image:url("templates/empty-tray-slot.svg")}
+.order-card{background-image:url("templates/scene-card.svg");cursor:grab;overflow:hidden}
+.order-picture{position:absolute;display:grid;place-items:center;overflow:hidden;border-radius:.38cqw;background:#fffdf4;pointer-events:none}
+.order-card img.order-scene{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;pointer-events:none}
+.order-caption{position:absolute;display:grid;place-items:center;white-space:nowrap;background:#fff4d9;border-top:1px solid #b78228;line-height:1;pointer-events:none;padding:0 1.4cqw}
+.order-card[aria-pressed=true]{outline:.18cqw solid #164bc6;outline-offset:-.27cqw}
+.order-correct{box-shadow:inset 0 0 0 .23cqw #408143}
+.order-retry{box-shadow:inset 0 0 0 .23cqw #dc8b18}
+.order-check{position:absolute;width:1.35cqw;height:1.35cqw;right:.55cqw;bottom:.48cqw;background:#276337;border-radius:50%;padding:.19cqw;pointer-events:none}
+#order-gate{display:grid;justify-items:center;align-content:center;gap:1.2cqw;text-align:center;font-size:2.2cqw}
+#order-gate img{width:12cqw;height:12cqw;object-fit:contain}
+#order-unlock{font:inherit;padding:.7em 1.35em}
+.order-review-image{margin:0;background:#fffdfa;padding:.5cqw;border:1.5px solid #bc8b29;border-radius:.4cqw}
+.order-review-image img{width:100%;height:100%;object-fit:contain}
+#order-review-caption{justify-content:center;font-size:1.65cqw;background:#fff4d9;border:1px solid #bc8b29;border-radius:.55cqw}
+.order-drag{position:absolute!important;pointer-events:none;z-index:8;opacity:.92}
+.order-pager{font-size:1.32cqw}

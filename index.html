@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIXED: A Colorful Story | EduSPARK</title>
+<link rel="stylesheet" href="city.css">
+<link rel="stylesheet" href="color-door/door.css">
+<link rel="stylesheet" href="read-story/reader.css">
+<link rel="stylesheet" href="meet-colors/meet.css">
+<link rel="stylesheet" href="city-split/split.css">
+<link rel="stylesheet" href="bench-encounter/bench.css">
+<link rel="stylesheet" href="mix-reveal/mix.css">
+<link rel="stylesheet" href="mix-reveal/expansion/expansion.css">
+<link rel="stylesheet" href="build-city/build.css">
+<link rel="stylesheet" href="order/order.css">
+<link rel="stylesheet" href="assets/landing/layout.css">
+<script src="pages.js" defer></script>
+<script src="city.js" defer></script>
+<script src="color-door/door.js" defer></script>
+<script src="read-story/reader.js" defer></script>
+<script src="meet-colors/meet.js" defer></script>
+<script src="city-split/split.js" defer></script>
+<script src="bench-encounter/bench.js" defer></script>
+<script src="mix-reveal/mix.js" defer></script>
+<script src="mix-reveal/expansion/expansion.js" defer></script>
+<script src="build-city/build.js" defer></script>
+<script src="order/order.js" defer></script>
+</head>
+<body>
+<main id="stage" aria-label="MIXED interactive story hub">
+  <header class="display-bar">
+    <span class="brand">EduSPARK</span>
+    <button id="project" type="button" aria-pressed="false"><img src="interface/project-mode.png" alt=""><span>Project Mode</span></button>
+    <button id="fullscreen" type="button" aria-pressed="false"><img src="interface/fullscreen.png" alt=""><span>Full Screen</span></button>
+  </header>
+  <section id="city" aria-label="Activity city">
+    <h1><img class="wordmark" src="interface/mixed-wordmark.png" alt="MIXED: A Colorful Story by Arree Chung"></h1>
+    <div id="hero">
+      <div class="preview-mat" aria-hidden="true"></div>
+      <img id="preview" src="interface/door-inlay.png" alt="Red, yellow, and blue striped entrance">
+      <img class="preview-frame" src="assets/landing/preview-frame.png" alt="">
+    </div>
+    <div class="street" aria-hidden="true">
+      <img class="trumpet" src="foreground/red-trumpet.png" alt="">
+      <img class="notes" src="foreground/music-notes.png" alt="">
+      <img class="sunburst" src="foreground/yellow-sunburst.png" alt="">
+      <img class="yellow" src="foreground/yellow-jump.png" alt="">
+      <img class="scarf" src="foreground/blue-scarf.png" alt="">
+      <img class="bicycle" src="foreground/blue-bicycle.png" alt="">
+      <img class="splashes" src="foreground/primary-splashes.png" alt="">
+    </div>
+    <nav id="landmarks" aria-label="Story activities"></nav>
+    <section class="plaque" aria-label="Activity preview">
+      <img id="small-logo" alt="">
+      <h2 id="activity-title"></h2>
+      <button id="open" type="button">Open Window</button>
+    </section>
+    <button id="reset" class="reset" type="button">Reset Story Progress</button>
+  </section>
+
+  <section id="color-door" aria-labelledby="door-title" hidden>
+    <header class="door-header">
+      <button id="door-back" type="button"><span aria-hidden="true">←</span> Back to City</button>
+      <h2 id="door-title"><img src="color-door/templates/color-door-icon.png" alt="">The Color Door</h2>
+    </header>
+    <div class="door-frame">
+      <div class="door-cover-space">
+        <div class="door-cover">
+          <img src="color-door/cover/01-cover.jpeg" alt="MIXED: A Colorful Story by Arree Chung">
+          <button class="cover-clue red" type="button" aria-label="Collect Red with the megaphone"></button>
+          <button class="cover-clue yellow" type="button" aria-label="Collect Yellow waving"></button>
+          <button class="cover-clue blue" type="button" aria-label="Collect Blue with glasses"></button>
+        </div>
+      </div>
+    </div>
+    <div class="door-workspace">
+      <section class="door-tray" aria-labelledby="door-tray-title">
+        <h3 id="door-tray-title">Clue Tray</h3>
+        <div class="door-slots">
+          <button type="button" disabled aria-label="Red clue slot, empty" class="door-slot"><img alt=""></button>
+          <button type="button" disabled aria-label="Yellow clue slot, empty" class="door-slot"><img alt=""></button>
+          <button type="button" disabled aria-label="Blue clue slot, empty" class="door-slot"><img alt=""></button>
+        </div>
+      </section>
+      <p class="door-question">What do you see?</p>
+      <label class="door-question" for="door-prediction">What might happen?</label>
+      <div class="door-prediction-panel">
+        <textarea id="door-prediction" maxlength="160" placeholder="I think…"></textarea>
+      </div>
+      <div class="door-actions">
+        <button id="door-clear" type="button">Clear Clues</button>
+        <button id="door-read" type="button">Open the Story</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="door-closeup" aria-labelledby="door-closeup-title">
+    <h2 id="door-closeup-title"></h2>
+    <img id="door-closeup-image" alt="">
+    <form method="dialog"><button autofocus>Close</button></form>
+  </dialog>
+
+  <section id="meet-colors" aria-labelledby="meet-title" hidden>
+    <div class="meet-stage">
+      <div class="meet-header">
+        <button id="meet-back" class="meet-box" style="--x:24;--y:12;--w:246;--h:46" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img class="meet-swatches meet-box" style="--x:344;--y:12;--w:180;--h:46" src="meet-colors/templates/color-swatches.png" alt="">
+        <h2 id="meet-title" class="meet-box" style="--x:548;--y:7;--w:490;--h:56">Meet the Colors</h2>
+      </div>
+      <div id="meet-storefronts" role="group" aria-label="Color storefronts"></div>
+      <div class="meet-footer meet-box" style="--x:20;--y:724;--w:1560;--h:160"></div>
+      <p id="meet-instruction" class="meet-box" style="--x:58;--y:754;--w:376;--h:98" role="status">Match the clues.</p>
+      <div id="meet-clues" role="group" aria-label="Clue cards"></div>
+      <button id="meet-reset" class="meet-box meet-action" style="--x:1000;--y:765;--w:198;--h:76" type="button">Reset</button>
+      <button id="meet-act" class="meet-box meet-action" style="--x:1248;--y:754;--w:297;--h:98" type="button" disabled>Act It Out</button>
+    </div>
+  </section>
+
+  <section id="city-split" aria-labelledby="split-title" hidden>
+    <div class="meet-stage split-stage">
+      <div class="split-header">
+        <button id="split-back" class="meet-box" style="--x:20;--y:12;--w:265;--h:54" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img class="meet-box split-houses" style="--x:476;--y:13;--w:168;--h:52" src="city-split/templates/three-houses-icon.png" alt="">
+        <h2 id="split-title" class="meet-box" style="--x:666;--y:7;--w:418;--h:64">The City Split</h2>
+      </div>
+      <div id="split-map-view" class="split-view">
+        <img class="meet-box split-map" style="--x:0;--y:82;--w:1140;--h:642" src="city-split/stage/city-map.webp" alt="A city map with three neighborhoods and stone plazas">
+        <div id="split-plazas" role="group" aria-label="Neighborhood plazas"></div>
+        <section class="split-preview" aria-labelledby="split-preview-title">
+          <div class="meet-box split-preview-panel" style="--x:1148;--y:82;--w:446;--h:642"></div>
+          <h3 id="split-preview-title" class="meet-box split-label" style="--x:1180;--y:106;--w:380;--h:60">Before the Split</h3>
+          <img id="split-preview-page" class="meet-box split-evidence" style="--x:1174;--y:204;--w:392;--h:307" alt="A3 render 07, the city before the split">
+          <p class="meet-box split-label split-question" style="--x:1176;--y:550;--w:388;--h:94">What changed?</p>
+        </section>
+        <div class="meet-box split-tray" style="--x:0;--y:732;--w:1600;--h:168"></div>
+        <p id="split-instruction" class="meet-box" style="--x:28;--y:763;--w:356;--h:97" role="status">Place the colors.</p>
+        <div id="split-cards" role="group" aria-label="Color groups"></div>
+        <button id="split-reset" class="meet-box split-ivory" style="--x:1062;--y:777;--w:160;--h:70" type="button">Reset</button>
+        <button id="split-compare" class="meet-box split-cobalt" style="--x:1240;--y:766;--w:332;--h:92" type="button">Compare Cities</button>
+      </div>
+      <div id="split-comparison" class="split-view" aria-label="Compare Cities" hidden>
+        <h3 class="meet-box split-label split-evidence-heading" style="--x:38;--y:98;--w:742;--h:64">Before the Split</h3>
+        <figure class="meet-box split-evidence-frame" style="--x:38;--y:174;--w:742;--h:522"><img id="split-before" alt="A3 render 07, the city before the split"></figure>
+        <h3 class="meet-box split-label split-evidence-heading" style="--x:820;--y:98;--w:742;--h:64">After the Split</h3>
+        <figure class="meet-box split-evidence-frame" style="--x:820;--y:174;--w:742;--h:522"><img id="split-after" alt="A3 render 11, the city after the split"></figure>
+        <p class="meet-box split-label split-discussion" style="--x:38;--y:730;--w:1040;--h:110">What changed?</p>
+        <button id="split-return" class="meet-box split-cobalt" style="--x:1110;--y:745;--w:452;--h:80" type="button">Back to Map</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bench-encounter" aria-labelledby="bench-title" hidden>
+    <div class="meet-stage bench-stage">
+      <header class="bench-header">
+        <button id="bench-back" class="meet-box bench-ivory" style="--x:20;--y:12;--w:250;--h:54" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img class="meet-box bench-icon" style="--x:419;--y:9;--w:115;--h:61" src="bench-encounter/templates/bench-icon.png" alt="">
+        <h2 id="bench-title" class="meet-box" style="--x:552;--y:8;--w:525;--h:64">The Bench Encounter</h2>
+      </header>
+      <img class="meet-box bench-park" style="--x:0;--y:82;--w:1038;--h:818" src="bench-encounter/stage/park-background.webp" alt="">
+      <img class="meet-box bench-wood" style="--x:12;--y:345;--w:1014;--h:446" src="bench-encounter/stage/bench.png" alt="">
+      <button id="bench-yellow" class="meet-box bench-character" style="--x:220;--y:370;--w:260;--h:357" type="button" aria-label="Select Yellow" aria-pressed="false">
+        <img src="bench-encounter/stage/yellow-seated.webp" alt="" draggable="false">
+      </button>
+      <button id="bench-blue" class="meet-box bench-character" style="--x:503;--y:332;--w:382;--h:411" type="button" aria-label="Select Blue" aria-pressed="false">
+        <img src="bench-encounter/stage/blue-seated.webp" alt="" draggable="false">
+      </button>
+      <div class="meet-box bench-plaque" style="--x:230;--y:799;--w:572;--h:82"></div>
+      <p id="bench-instruction" class="meet-box bench-centered" style="--x:254;--y:813;--w:524;--h:54" role="status">Tap Yellow or Blue.</p>
+      <section aria-labelledby="bench-panel-title">
+        <div class="meet-box bench-panel" style="--x:1044;--y:84;--w:546;--h:806"></div>
+        <h3 id="bench-panel-title" class="meet-box bench-centered" style="--x:1075;--y:108;--w:484;--h:70">Look &amp; Read</h3>
+        <div class="meet-box bench-divider" style="--x:1125;--y:192;--w:384;--h:8" aria-hidden="true"></div>
+        <button id="bench-yellow-card" class="meet-box bench-card" style="--x:1068;--y:246;--w:497;--h:150" type="button" aria-label="Select Yellow. I feel calm." aria-pressed="false"><span>I feel calm.</span></button>
+        <button id="bench-yellow-source" class="meet-box bench-tab" style="--x:1094;--y:216;--w:160;--h:58" type="button" aria-label="Yellow. Open the original speech bubble" title="Open Yellow’s original speech bubble">Yellow</button>
+        <button id="bench-blue-card" class="meet-box bench-card" style="--x:1068;--y:446;--w:497;--h:150" type="button" aria-label="Select Blue. I feel happy." aria-pressed="false"><span>I feel happy.</span></button>
+        <button id="bench-blue-source" class="meet-box bench-tab" style="--x:1094;--y:416;--w:160;--h:58" type="button" aria-label="Blue. Open the original speech bubble" title="Open Blue’s original speech bubble">Blue</button>
+        <button id="bench-discuss" class="meet-box bench-plaque" style="--x:1083;--y:633;--w:466;--h:76" type="button">How do they feel?</button>
+        <button id="bench-act" class="meet-box" style="--x:1078;--y:736;--w:477;--h:118" type="button">Act It Out</button>
+      </section>
+    </div>
+  </section>
+  <dialog id="bench-source-dialog" aria-labelledby="bench-source-title">
+    <h2 id="bench-source-title"></h2>
+    <img id="bench-source-image" alt="">
+    <form method="dialog"><button id="bench-source-toggle" type="button">Story Page</button><button id="bench-source-previous" type="button" hidden>Before They Spoke</button><button autofocus>Close</button></form>
+  </dialog>
+  <dialog id="bench-discussion" aria-labelledby="bench-discussion-title">
+    <h2 id="bench-discussion-title">How do they feel?</h2>
+    <p>Point to a face or gesture. What do you notice?</p>
+    <p>Yellow feels ___.<br>Blue feels ___.</p>
+    <form method="dialog"><button autofocus>Back to Look &amp; Read</button></form>
+  </dialog>
+
+  <section id="mix-reveal" aria-labelledby="mix-title" hidden>
+    <div class="meet-stage mix-stage">
+      <header class="mix-header">
+        <button id="mix-back" class="meet-box mix-nav" style="--x:20;--y:12;--w:246;--h:52" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img class="meet-box mix-icon" style="--x:500;--y:9;--w:70;--h:58" src="mix-reveal/templates/mix-icon.png" alt="">
+        <h2 id="mix-title" class="meet-box" style="--x:588;--y:8;--w:474;--h:60">Mix &amp; Reveal</h2>
+      </header>
+      <nav id="mix-tabs" aria-label="Mix and Reveal views">
+        <button class="meet-box expansion-tab" style="--x:342;--y:87;--w:284;--h:54" type="button">Story Reveal</button>
+        <button class="meet-box expansion-tab" style="--x:658;--y:87;--w:284;--h:54" type="button" disabled>Mixing Practice</button>
+        <button class="meet-box expansion-tab" style="--x:974;--y:87;--w:284;--h:54" type="button" disabled>Mixing Formulas</button>
+      </nav>
+      <div id="mix-story-view">
+      <img class="meet-box mix-shop" style="--x:0;--y:152;--w:1044;--h:748" src="mix-reveal/stage/paint-shop.webp" alt="">
+      <button id="mix-yellow" class="meet-box mix-drop" style="--x:60;--y:448;--w:208;--h:242" type="button" aria-label="Select Yellow drop" aria-pressed="false">
+        <img src="mix-reveal/drops/yellow.png" alt="" draggable="false">
+        <span>Yellow</span>
+      </button>
+      <img class="meet-box mix-guide" style="--x:281;--y:553;--w:48;--h:48" src="mix-reveal/templates/guide-arrow-right.png" alt="">
+      <button id="mix-pot" class="meet-box" style="--x:346;--y:332;--w:352;--h:388" type="button" aria-label="Closed mixing pot. Add the selected drop">
+        <img src="mix-reveal/stage/closed-mixing-pot.png" alt="" draggable="false">
+      </button>
+      <img class="meet-box mix-guide" style="--x:713;--y:553;--w:48;--h:48" src="mix-reveal/templates/guide-arrow-left.png" alt="">
+      <button id="mix-blue" class="meet-box mix-drop" style="--x:776;--y:448;--w:208;--h:242" type="button" aria-label="Select Blue drop" aria-pressed="false">
+        <img src="mix-reveal/drops/blue.png" alt="" draggable="false">
+        <span>Blue</span>
+      </button>
+      <div class="meet-box mix-instruction-plaque" style="--x:40;--y:793;--w:964;--h:78"></div>
+      <p id="mix-instruction" class="meet-box mix-centered" style="--x:64;--y:808;--w:916;--h:48" aria-live="polite">Move Yellow and Blue to the pot.</p>
+      <section aria-labelledby="mix-panel-title">
+        <div class="meet-box mix-panel" style="--x:1052;--y:164;--w:534;--h:720"></div>
+        <h3 id="mix-panel-title" class="meet-box mix-centered" style="--x:1078;--y:186;--w:490;--h:58">Make a Prediction</h3>
+        <div class="meet-box mix-divider" style="--x:1082;--y:250;--w:482;--h:4" aria-hidden="true"></div>
+        <label id="mix-question" class="meet-box mix-centered" style="--x:1090;--y:271;--w:466;--h:220" for="mix-prediction">What color<br>will they<br>make?</label>
+        <div class="meet-box mix-answer" style="--x:1078;--y:516;--w:490;--h:166"></div>
+        <textarea id="mix-prediction" class="meet-box" style="--x:1100;--y:538;--w:446;--h:122" maxlength="104" placeholder="I think…" spellcheck="false"></textarea>
+        <button id="mix-turn" class="meet-box" style="--x:1078;--y:729;--w:330;--h:94" type="button" disabled>Turn the Page</button>
+        <button id="mix-reset" class="meet-box mix-nav" style="--x:1424;--y:735;--w:144;--h:82" type="button">Reset</button>
+      </section>
+      </div>
+      <div id="mix-practice" aria-label="Mixing Practice" hidden>
+        <img class="meet-box mix-shop" style="--x:0;--y:152;--w:1044;--h:748" src="mix-reveal/stage/paint-shop.webp" alt="">
+        <button id="practice-left" class="meet-box practice-card" style="--x:60;--y:448;--w:208;--h:242" type="button"><img alt="" draggable="false"><span></span></button>
+        <button id="practice-pot" class="meet-box" style="--x:346;--y:332;--w:352;--h:388" type="button" aria-label="Add selected ingredient to pot"><img src="mix-reveal/stage/closed-mixing-pot.png" alt="" draggable="false"></button>
+        <button id="practice-right" class="meet-box practice-card" style="--x:776;--y:448;--w:208;--h:242" type="button"><img alt="" draggable="false"><span></span></button>
+        <div class="meet-box mix-instruction-plaque" style="--x:40;--y:793;--w:964;--h:78"></div>
+        <p id="practice-instruction" class="meet-box mix-centered" style="--x:64;--y:808;--w:916;--h:48"></p>
+        <div class="meet-box mix-panel" style="--x:1052;--y:164;--w:534;--h:720"></div>
+        <div id="practice-tasks" role="group" aria-label="Practice tasks"></div>
+        <h3 id="practice-challenge" class="meet-box mix-centered" style="--x:1076;--y:252;--w:486;--h:57"></h3>
+        <p id="practice-question" class="meet-box mix-centered" style="--x:1076;--y:320;--w:486;--h:76"></p>
+        <div id="practice-choices" role="group" aria-label="Color choices"></div>
+        <div class="meet-box" id="practice-feedback" style="--x:1082;--y:666;--w:474;--h:64" role="status"><img alt="" hidden><span></span></div>
+        <button id="practice-check" class="meet-box expansion-action" style="--x:1082;--y:758;--w:302;--h:75" type="button">Mix &amp; Check</button>
+        <button id="practice-reset" class="meet-box mix-nav" style="--x:1400;--y:758;--w:156;--h:75" type="button">Reset</button>
+      </div>
+      <div id="mix-formulas" aria-label="Mixing Formulas" hidden>
+        <img class="meet-box mix-shop" style="--x:0;--y:152;--w:1600;--h:748" src="mix-reveal/stage/paint-shop.webp" alt="">
+        <div class="meet-box mix-panel" style="--x:242;--y:166;--w:1116;--h:602"></div>
+        <div id="formula-rows" role="group" aria-label="Primary paint color formulas"></div>
+        <button id="formula-toggle" class="meet-box mix-nav" style="--x:424;--y:790;--w:344;--h:70" type="button">Hide Results</button>
+        <button id="formula-try" class="meet-box expansion-action" style="--x:832;--y:790;--w:344;--h:70" type="button">Try a Mix</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="build-city" aria-labelledby="build-title" hidden>
+    <div class="meet-stage build-stage">
+      <header class="build-header">
+        <button id="build-back" class="meet-box build-ivory" style="--x:20;--y:13;--w:274;--h:55" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img id="build-title-icon" class="meet-box" style="--x:484;--y:9;--w:112;--h:62" src="build-city/pieces/city-title-icon.png" alt="">
+        <h2 id="build-title" class="meet-box build-centered" style="--x:607;--y:7;--w:555;--h:67">Build Our Color City</h2>
+      </header>
+      <div id="build-gate" class="meet-box build-plaque" style="--x:415;--y:195;--w:770;--h:520" hidden>
+        <img id="build-neutral-logo" alt="Outline of the city">
+        <p>Read the ending to open the city workshop.</p>
+        <button id="build-ending" class="build-cobalt" type="button">Read the Ending</button>
+      </div>
+      <div id="build-work" class="build-view" hidden>
+        <div class="meet-box build-scene-frame" style="--x:4;--y:88;--w:1165;--h:556"></div>
+        <img id="build-street" class="meet-box" style="--x:10;--y:94;--w:1153;--h:544" src="build-city/stage/shared-street.png" alt="Watercolor city street with three empty foundations">
+        <svg class="build-cues" viewBox="0 0 1600 900" aria-hidden="true">
+          <path d="M313 377 L449 357 L538 396 L377 420 Z"></path>
+          <path d="M685 343 L776 320 L850 343 L746 365 Z"></path>
+          <path d="M856 317 L931 302 L984 323 L916 346 Z"></path>
+        </svg>
+        <div id="build-targets" role="group" aria-label="Placement targets"></div>
+        <div id="build-placed" role="group" aria-label="Placed pieces"></div>
+        <div class="meet-box build-reference" style="--x:1177;--y:88;--w:419;--h:556"></div>
+        <h3 class="meet-box build-centered build-ref-title" style="--x:1198;--y:107;--w:377;--h:65">Our New City</h3>
+        <div class="meet-box build-page-frame" style="--x:1192;--y:189;--w:389;--h:280"></div>
+        <img id="build-reference" class="meet-box build-page" style="--x:1201;--y:198;--w:371;--h:262" alt="A3 render 23, the city at the end of the story">
+        <p class="meet-box build-centered build-plaque build-question" style="--x:1192;--y:501;--w:389;--h:82">How is our city different?</p>
+        <div class="meet-box build-tray" style="--x:0;--y:651;--w:1600;--h:249"></div>
+        <div class="meet-box build-plaque" style="--x:17;--y:684;--w:342;--h:178"></div>
+        <p id="build-instruction" class="meet-box build-centered" style="--x:38;--y:716;--w:300;--h:113" aria-live="polite">Build the city together.</p>
+        <div id="build-cards" role="group" aria-label="Building tray"></div>
+        <button id="build-reset" class="meet-box build-ivory" style="--x:1250;--y:689;--w:327;--h:71" type="button">Reset</button>
+        <button id="build-compare" class="meet-box build-cobalt" style="--x:1250;--y:784;--w:327;--h:80" type="button">Compare Cities</button>
+      </div>
+      <div id="build-comparison" class="build-view" aria-label="Compare Cities" hidden>
+        <h3 class="meet-box build-centered build-plaque build-comparison-title" style="--x:28;--y:102;--w:755;--h:62">Our City</h3>
+        <figure class="meet-box build-page-frame build-compare-frame" style="--x:28;--y:178;--w:755;--h:500"><div id="build-snapshot" aria-label="The class’s current city arrangement"></div></figure>
+        <h3 class="meet-box build-centered build-plaque build-comparison-title" style="--x:817;--y:102;--w:755;--h:62">The Story City</h3>
+        <figure class="meet-box build-page-frame build-compare-frame" style="--x:817;--y:178;--w:755;--h:500"><img id="build-story-city" class="build-page" alt="Full A3 render 23"></figure>
+        <p class="meet-box build-centered build-plaque build-comparison-title" style="--x:28;--y:717;--w:1080;--h:116">How is our city different?</p>
+        <button id="build-return" class="meet-box build-cobalt" style="--x:1130;--y:735;--w:442;--h:80" type="button">Back to Building</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="order-window" aria-labelledby="order-title" hidden>
+    <div class="meet-stage order-stage">
+      <header class="order-header">
+        <div class="meet-box order-header-art" style="--x:120;--y:6;--w:1376;--h:78"></div>
+        <button id="order-back" class="meet-box order-secondary" style="--x:145;--y:22;--w:222;--h:48" type="button"><span aria-hidden="true">←</span> Back to City</button>
+        <img class="meet-box order-logo" style="--x:465;--y:14;--w:132;--h:61" src="order/templates/three-card-logo.svg" alt="">
+        <h2 id="order-title" class="meet-box" style="--x:631;--y:14;--w:459;--h:59">Put the Story in Order</h2>
+      </header>
+      <div class="meet-box order-board" style="--x:104;--y:160;--w:1392;--h:706"></div>
+      <div class="meet-box order-strip" style="--x:104;--y:98;--w:1392;--h:65"></div>
+      <p id="order-instruction" class="meet-box" style="--x:138;--y:108;--w:814;--h:45" role="status">Put the pictures in story order.</p>
+      <nav id="order-levels" aria-label="Story order levels"></nav>
+      <div id="order-play"></div>
+      <div id="order-gate" class="meet-box" style="--x:390;--y:215;--w:820;--h:490" hidden>
+        <img id="order-neutral" alt="">
+        <p id="order-gate-message"></p>
+        <button id="order-unlock" class="order-primary" type="button"></button>
+      </div>
+      <div id="order-retell" hidden>
+        <figure class="meet-box order-review-image" style="--x:412;--y:184;--w:776;--h:548"><img id="order-full-page" alt=""></figure>
+        <p id="order-review-caption" class="meet-box" style="--x:420;--y:733;--w:760;--h:34" aria-live="polite"></p>
+      </div>
+      <div id="order-actions"></div>
+    </div>
+  </section>
+
+  <section id="reader" aria-labelledby="reader-title" hidden>
+    <header class="reader-header">
+      <button class="back" type="button"><span aria-hidden="true">←</span> Back to City</button>
+      <h2 id="reader-title"><img src="read-story/templates/open-book.png" alt="">Read the Story</h2>
+    </header>
+    <button id="side-previous" class="reader-arrow" type="button" aria-label="Previous page"><img src="read-story/templates/previous-arrow.png" alt=""></button>
+    <div class="reader-frame">
+      <div id="paper" tabindex="0" aria-label="Story page. Drag to pan when zoomed.">
+        <img id="story-page" alt="" draggable="false">
+      </div>
+      <div id="reader-error" role="status" hidden>
+        <span id="reader-error-message"></span><button id="retry-page" type="button">Retry</button>
+      </div>
+      <p id="reader-feedback" class="reader-feedback" role="status"></p>
+    </div>
+    <button id="side-next" class="reader-arrow" type="button" aria-label="Next page"><img src="read-story/templates/next-arrow.png" alt=""></button>
+    <div class="reader-tools" role="group" aria-label="Reader controls">
+      <button id="previous" type="button">Previous</button>
+      <output id="page-number" aria-live="polite">— / 23</output>
+      <button id="next" type="button">Next</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">Zoom −</button>
+      <button id="zoom-in" type="button" aria-label="Zoom in">Zoom +</button>
+      <button id="fit" type="button">Fit Page</button>
+      <button id="bookmark" type="button"><img src="read-story/templates/bookmark.png" alt="">Bookmark</button>
+    </div>
+  </section>
+
+  <dialog id="bookmark-dialog" aria-labelledby="bookmark-title">
+    <h2 id="bookmark-title"></h2>
+    <form method="dialog">
+      <button id="bookmark-go" value="go">Go to Bookmark</button>
+      <button id="bookmark-update" value="update">Update Bookmark</button>
+      <button value="close">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="pending" aria-labelledby="pending-title">
+    <img id="pending-logo" alt="">
+    <h2 id="pending-title"></h2>
+    <p>Coming soon</p>
+    <form method="dialog"><button>Back to City</button></form>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset Story Progress?</h2>
+    <p>Return to page 1, hide both story reveals, and clear the bookmark, Color Door clues, and prediction.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="reset">Reset Story Progress</button>
+    </form>
+  </dialog>
+  <span id="status" class="sr-only" role="status"></span>
+</main>
+</body>
+</html>

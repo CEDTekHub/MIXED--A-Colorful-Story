@@ -1,0 +1,47 @@
+.mix-header::before,.mix-stage .display-bar{height:8.444444%}
+.mix-stage .display-bar button{top:15.789474%;height:68.421053%;padding:0 1cqw;font-size:1.6cqw}
+.mix-stage #project{left:70.125%;width:13.125%}
+.mix-stage #fullscreen{left:84.25%;width:14.5%}
+#mix-back{font-size:1.62cqw}
+#mix-title{font-size:3cqw}
+#mix-tabs{position:absolute;inset:0;pointer-events:none;z-index:3}
+#mix-tabs::before{content:"";position:absolute;left:0;right:0;top:8.666667%;height:8%;background:#fff3d9;border-block:1px solid #c39b59}
+#mix-tabs button{pointer-events:auto;font-size:1.875cqw}
+.expansion-tab,.expansion-action,.practice-card,.practice-choice{padding:0;border:0;border-radius:.9cqw;background:transparent;color:#14244f}
+.expansion-tab{border-image:url("templates/inactive-tab.png") 42 fill / 1.02cqw;white-space:nowrap}
+.expansion-tab[aria-pressed=true]{border-image-source:url("templates/active-tab.png");color:white}
+.expansion-action{border-image:url("templates/cobalt-action.png") 44 fill / 1.16cqw;color:white;font-size:2.27cqw;white-space:nowrap}
+#mix-story-view,#mix-practice,#mix-formulas{position:absolute;inset:0}
+#mix-story-view .mix-drop img{top:7.5%;width:6.5cqw;height:9cqw}
+#mix-story-view .mix-drop span{top:69.42%;height:21.48%;font-size:2.55cqw}
+#mix-story-view #mix-question{font-size:4.22cqw}
+#mix-instruction,#practice-instruction{font-size:2.25cqw}
+.practice-card{border-image:url("../templates/drop-card.png") 54 fill / 1.5cqw;touch-action:none;cursor:grab}
+.practice-card[aria-pressed=true],.practice-choice[aria-pressed=true]{outline:.17cqw solid #164bc6;outline-offset:-.32cqw}
+.practice-card img{position:absolute;left:25%;top:7.438%;width:50%;height:59.504%;object-fit:contain;pointer-events:none}
+.practice-card span{position:absolute;inset:69.4215% 7.6923% auto;height:21.4876%;display:grid;place-items:center;white-space:nowrap;font-size:2.5cqw;line-height:1;pointer-events:none}
+.practice-card.added img{opacity:.64}
+.practice-card.added::after{content:"✓";position:absolute;right:.83cqw;top:.82cqw;background:#176439;color:white;border-radius:100%;width:1.6cqw;height:1.6cqw;display:grid;place-items:center;font-size:1.02cqw}
+#practice-pot{padding:0;border:0;border-radius:42%;background:none;touch-action:manipulation}
+#practice-pot img{height:100%;width:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+#practice-tasks button{font-size:1.31cqw;padding:0 .5cqw}
+#practice-challenge{font-size:2.65cqw;margin:0;white-space:nowrap}
+#practice-question{font-size:1.99cqw;padding:0 1cqw}
+.practice-choice{border-image:url("templates/swatch-card.png") 45 fill / 1.08cqw;font-size:2cqw}
+.practice-choice img{position:absolute;left:4.2194%;top:13.5135%;width:11.8143%;height:72.973%;object-fit:contain;pointer-events:none}
+.practice-choice span{position:absolute;left:19.8312%;top:13.5135%;width:74.4726%;height:72.973%;display:grid;place-items:center;pointer-events:none}
+#practice-feedback{display:flex;align-items:center;justify-content:center;gap:.55cqw;text-align:center;line-height:1.05;font-size:1.68cqw;padding:0 .4cqw}
+#practice-feedback img{width:2.2cqw;height:2.9cqw;object-fit:contain}
+#practice-reset,#formula-toggle{font-size:2.02cqw}
+#mix-formulas .mix-shop{object-position:center 35%}
+.formula-row{border-image:url("templates/formula-row.png") 48 fill / 1.2cqw}
+.formula-drop{object-fit:contain}
+.formula-label{font-size:2.25cqw}
+.formula-operator{font-size:3.65cqw}
+.formula-result{border:0;border-radius:1cqw;background:transparent;padding:0}
+.formula-result img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.formula-result[aria-pressed=true]{cursor:default}
+.practice-ghost{position:absolute;pointer-events:none;z-index:6;object-fit:contain;transform:translate(-50%,-50%)}
+.practice-choice{touch-action:none}
+.mix-stage .display-bar button[aria-pressed=true]{font-size:1.27cqw;gap:.25cqw;padding:0 .8cqw}
+.mix-stage .display-bar button[aria-pressed=true] img{width:1.16em}
