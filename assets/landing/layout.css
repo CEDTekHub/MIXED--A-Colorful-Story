@@ -38,3 +38,6 @@
 #zoom-in{--tool-x:747;--tool-w:165}
 #fit{--tool-x:928;--tool-w:170}
 #bookmark{--tool-x:1114;--tool-w:390}
+/* The miniature window sits in a shallow ivory recess inside the painted frame. */
+.preview-mat{background:linear-gradient(153deg,#fff9e9,#f4e5c4);box-shadow:0 0 0 .19cqw #fff3d8,inset 0 .13cqw .4cqw #ad854c35}
+#preview{border-radius:.48cqw;outline:1px solid #61461e36;outline-offset:-1px;box-shadow:0 .13cqw .36cqw #67491d3d;background:#fff2d6}

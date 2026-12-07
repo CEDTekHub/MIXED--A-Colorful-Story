@@ -54,9 +54,7 @@ function landingAsset(path) {
   return path;
 }
 
-const landingPreviews = ["interface/door-inlay.png", storyPages[0],
-  "assets/landing/meet.webp", "assets/landing/split.webp", "assets/landing/bench.webp",
-  "assets/landing/mix.webp", "assets/landing/build.webp", "assets/landing/order.webp"];
+const landingPreviews = ["door", "reader", "meet", "split", "bench", "mix", "build", "order"];
 let previewRequest = 0;
 let currentPreviewSource;
 
@@ -64,7 +62,9 @@ function previewActivity(index) {
   const activity = activities[index];
   const image = byId("preview");
   const neutral = logoPath(activity);
-  const source = index >= 6 && !progress.ending ? neutral : landingAsset(landingPreviews[index]);
+  const previewName = landingPreviews[index];
+  const variant = index >= 6 && !progress.ending ? "-locked" : "";
+  const source = landingAsset(`assets/landing/${previewName}${variant}.webp`);
   byId("small-logo").src = neutral;
   byId("activity-title").textContent = activity.title;
   openButton.title = activity.title;
@@ -73,7 +73,6 @@ function previewActivity(index) {
   currentPreviewSource = source;
   const request = ++previewRequest;
   image.src = neutral;
-  if (source === neutral) return;
   const candidate = new Image();
   candidate.onload = () => {
     if (request === previewRequest) image.src = source;
